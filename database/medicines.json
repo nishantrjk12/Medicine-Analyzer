@@ -1,0 +1,12 @@
+{
+  "paracetamol": {
+    "uses": "Pain relief and fever reduction",
+    "side_effects": "Nausea, rash",
+    "warnings": "Avoid overdose"
+  },
+  "ibuprofen": {
+    "uses": "Pain, inflammation",
+    "side_effects": "Stomach upset",
+    "warnings": "Avoid long-term use"
+  }
+}

@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MedScan AI</title>
+
+    <!-- ✅ ONLY FIX (Flask static path) -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<!-- Background Animation -->
+<div class="bg-animation">
+    <span>💊</span>
+    <span>💉</span>
+    <span>🧪</span>
+    <span>🧬</span>
+    <span>💊</span>
+    <span>💉</span>
+    <span>🧪</span>
+    <span>🧬</span>
+</div>
+
+<!-- Navbar -->
+<div class="navbar">
+    💊 MedScan AI
+</div>
+
+<div class="main">
+
+    <div class="upload-card">
+
+        <h1>Analyze Your Medicine</h1>
+        <p>AI-powered medicine detection system</p>
+
+        <!-- Upload -->
+        <div id="drop-area" class="drop-area" onclick="triggerFile()">
+            📤 Click or Drop Image
+            <input type="file" id="image" hidden onchange="previewImage()">
+        </div>
+
+        <!-- Preview -->
+        <img id="preview">
+
+        <!-- Button -->
+        <button onclick="upload()">Analyze</button>
+
+        <!-- Loader -->
+        <div id="loader" class="hidden"></div>
+
+    </div>
+
+    <!-- Results -->
+    <div id="result"></div>
+
+</div>
+
+<script>
+function triggerFile() {
+    document.getElementById("image").click();
+}
+
+function previewImage() {
+    const file = document.getElementById("image").files[0];
+    const preview = document.getElementById("preview");
+    const dropArea = document.getElementById("drop-area");
+
+    if (file) {
+        preview.src = URL.createObjectURL(file);
+        preview.style.display = "block";
+        dropArea.style.display = "none";
+    }
+}
+
+function upload() {
+    let file = document.getElementById("image").files[0];
+
+    if (!file) {
+        alert("Upload image first");
+        return;
+    }
+
+    let form = new FormData();
+    form.append("image", file);
+
+    document.getElementById("loader").classList.remove("hidden");
+    document.getElementById("result").innerHTML = "";
+
+    fetch("/analyze", {
+        method: "POST",
+        body: form
+    })
+    .then(res => res.json())
+    .then(data => {
+
+        document.getElementById("loader").classList.add("hidden");
+
+        if (data.error) {
+            document.getElementById("result").innerHTML =
+                `<p class="error">${data.error}</p>`;
+            return;
+        }
+
+        let html = `<h2>Detected Medicines</h2>`;
+
+        data.medicines.forEach(med => {
+            html += `
+                <div class="card">
+                    <h3>${med.name}</h3>
+                    <p><span>Uses:</span> ${med.uses}</p>
+                    <p><span>Side Effects:</span> ${med.side_effects}</p>
+                    <p><span>Warnings:</span> ${med.warnings}</p>
+                </div>
+            `;
+        });
+
+        document.getElementById("result").innerHTML = html;
+    })
+    .catch(err => {
+        document.getElementById("loader").classList.add("hidden");
+        document.getElementById("result").innerHTML =
+            `<p class="error">Server error</p>`;
+    });
+}
+</script>
+
+</body>
+</html>

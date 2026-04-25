@@ -1,0 +1,172 @@
+/* Base */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+
+    /* Prevent horizontal scroll */
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    color: #e2e8f0;
+
+    /* Dark gradient background */
+    background: radial-gradient(circle at top, #1a1a1a, #0d0d0d);
+}
+
+/* Background animation */
+.bg-animation {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    z-index: -1;
+}
+
+.bg-animation span {
+    position: absolute;
+    font-size: 28px;
+    animation: float 12s linear infinite;
+    opacity: 0.15;
+}
+
+/* Floating positions */
+.bg-animation span:nth-child(1) { left: 5%; animation-delay: 0s; }
+.bg-animation span:nth-child(2) { left: 20%; animation-delay: 2s; }
+.bg-animation span:nth-child(3) { left: 35%; animation-delay: 4s; }
+.bg-animation span:nth-child(4) { left: 50%; animation-delay: 6s; }
+.bg-animation span:nth-child(5) { left: 65%; animation-delay: 8s; }
+.bg-animation span:nth-child(6) { left: 80%; animation-delay: 3s; }
+.bg-animation span:nth-child(7) { left: 90%; animation-delay: 5s; }
+.bg-animation span:nth-child(8) { left: 75%; animation-delay: 7s; }
+
+/* Animation */
+@keyframes float {
+    0% { top: 100%; transform: rotate(0deg); }
+    100% { top: -10%; transform: rotate(360deg); }
+}
+
+/* Navbar */
+.navbar {
+    padding: 20px 40px;
+    font-size: 22px;
+    font-weight: bold;
+}
+
+/* Layout */
+.main {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 60px;
+}
+
+/* Upload card */
+.upload-card {
+    background: rgba(255,255,255,0.05);
+    backdrop-filter: blur(20px);
+    padding: 35px;
+    border-radius: 20px;
+    width: 420px;
+    text-align: center;
+
+    box-shadow:
+        0 10px 30px rgba(0,0,0,0.8),
+        inset 0 1px 1px rgba(255,255,255,0.1);
+
+    transition: transform 0.4s ease;
+}
+
+.upload-card:hover {
+    transform: rotateX(5deg) rotateY(5deg) scale(1.02);
+}
+
+/* Upload area */
+.drop-area {
+    border: 2px dashed #22c55e;
+    padding: 30px;
+    border-radius: 12px;
+    margin: 20px 0;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.drop-area:hover {
+    background: rgba(34,197,94,0.1);
+}
+
+/* Preview image */
+#preview {
+    display: none;
+    max-width: 180px;
+    margin: 15px auto;
+    border-radius: 10px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.7);
+}
+
+/* Button */
+button {
+    padding: 12px 30px;
+    background: linear-gradient(45deg, #22c55e, #4ade80);
+    border: none;
+    border-radius: 10px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.08);
+    box-shadow: 0 0 20px #22c55e;
+}
+
+/* Loader */
+#loader {
+    margin: 20px auto;
+    border: 5px solid #333;
+    border-top: 5px solid #22c55e;
+    border-radius: 50%;
+    width: 45px;
+    height: 45px;
+    animation: spin 1s linear infinite;
+}
+
+.hidden {
+    display: none;
+}
+
+@keyframes spin {
+    100% { transform: rotate(360deg); }
+}
+
+/* Result cards */
+.card {
+    background: rgba(255,255,255,0.05);
+    margin: 20px auto;
+    padding: 20px;
+    border-radius: 15px;
+    width: 500px;
+
+    box-shadow:
+        0 10px 25px rgba(0,0,0,0.7),
+        inset 0 1px 1px rgba(255,255,255,0.1);
+
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px) scale(1.02);
+}
+
+.card h3 {
+    color: #4ade80;
+}
+
+.card span {
+    color: #94a3b8;
+}
+
+/* Error message */
+.error {
+    color: #ef4444;
+}
